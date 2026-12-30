@@ -2,8 +2,8 @@ name: Track Slovak Gov Fleet
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
-  workflow_dispatch: # umozni spustit test rucne tlacidlom
+    - cron: "*/25 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -21,19 +21,21 @@ jobs:
           python-version: "3.11"
 
       - name: Nainstaluj zavislosti
-        run: pip install requests
+        run: pip install requests firebase-admin
 
       - name: Spusti tracker
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python tracker.py
 
-      - name: Uloz nove data do flights.csv
+      - name: Uloz JSON data
         run: |
-          if [ -n "$(git status --porcelain flights.csv)" ]; then
+          if [ -n "$(git status --porcelain live.json flights.json state.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add flights.csv
-            git commit -m "Log flights $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git add live.json flights.json state.json
+            git commit -m "Update fleet data $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           else
-            echo "Ziadne zmeny v flights.csv"
+            echo "Ziadne zmeny."
           fi
