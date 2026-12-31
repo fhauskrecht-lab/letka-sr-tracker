@@ -1,17 +1,4 @@
 {
-  "updated_utc": "2026-12-31T11:31:44Z",
-  "aircraft": [
-    {
-      "reg": "OM-BYD",
-      "model": "Bell 429",
-      "callsign": "OMBYD",
-      "hex": "505c04",
-      "t": "2026-12-31T11:31:44Z",
-      "lat": 48.16741,
-      "lon": 17.20416,
-      "alt": 725,
-      "gs": 27.6,
-      "track": 226.47
-    }
-  ]
+  "updated_utc": "2026-12-31T12:31:24Z",
+  "aircraft": []
 }
